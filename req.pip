@@ -1,0 +1,4 @@
+Django==5.2
+mysqlclient
+django-filer
+django-admin-sortable2

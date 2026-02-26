@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+*.sqlite3
+
+# Django
+*.log
+*.pot
+*.pyc
+*.mo
+
+# Virtual environment
+venv/
+.env/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+mysql_data/
+*.pid
+*.sock
+
+# OS
+.DS_Store

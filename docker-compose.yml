@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: database
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: nasa_db
+      MYSQL_USER: nasa_user
+      MYSQL_PASSWORD: nasa_pass
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  web:
+    container_name: app
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_NAME=nasa_db
+      - DATABASE_USER=nasa_user
+      - DATABASE_PASSWORD=nasa_pass
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:

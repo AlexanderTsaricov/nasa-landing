@@ -1,0 +1,99 @@
+.wrapper {
+  padding: 0 150px;
+}
+.wrapper_small {
+  padding: 0 76px;
+}
+
+.header {
+  background-color: #17191d;
+  padding: 18px 0;
+}
+
+.menu {
+  padding: 0;
+  gap: 44px;
+}
+
+.menuBtn {
+  text-decoration: none;
+  color: white;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+.adminEnterBtn {
+  text-decoration: none;
+  color: white;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding: 14px 18px;
+  background-color: #ff342b;
+  border-radius: 4px;
+}
+.adminEnterBtn:hover {
+  color: white;
+  background-color: #0000ee;
+}
+
+.description {
+  background-color: #0d0f12;
+  padding-top: 96px;
+}
+.description__header {
+  text-align: center;
+  color: white;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.description__text {
+  text-align: center;
+  color: #c3cddd;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: 0.02em;
+  max-width: 768px;
+  margin-top: 9px;
+}
+.description__advantages {
+  padding: 73px 0 73px 150px;
+}
+.description__advRightBox {
+  padding: 48.5px 60px;
+}
+.description__advRightBox > :nth-child(1),
+.description__advRightBox > :nth-child(3) {
+  margin-right: 90px;
+}
+.description__advRightBox > :nth-child(3),
+.description__advRightBox > :nth-child(4) {
+  margin-top: 43px;
+}
+.description__advContainer {
+  max-width: 203px;
+}
+.description__advText {
+  margin: 0;
+  width: 212px;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  margin-top: 30px;
+  color: white;
+}/*# sourceMappingURL=style.css.map */
