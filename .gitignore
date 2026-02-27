@@ -27,3 +27,6 @@ mysql_data/
 
 # OS
 .DS_Store
+
+#media filles
+media/
