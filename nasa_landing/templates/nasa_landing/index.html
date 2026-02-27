@@ -20,10 +20,14 @@
 
     <header class="header">
         <div class="flexContainer wrapper d-flex justify-content-between">
-            <img src="{% static 'images/logo.svg' %}" alt="logo" class="logo">
-            <menu class="menu d-flex justify-content-between align-items-center">
+            <nav class="smallMenu">
+                <img class="smallMenu__img" src="{% static 'images/menu.svg' %}" alt="menu">
+                <img src="{% static 'images/logo.svg' %}" alt="logo" class="logo">
+            </nav>
+            <menu class="menu d-flex align-items-center">
                 <a href="#hederDesc" class="menuBtn">ПРЕИМУЩЕСТВА</a>
                 <a href="#headerSlider" class="menuBtn">ФОТОГРАФИИ</a>
+                <a class="menuBtn menuBtn_small">ЗАКРЫТЬ</a>
             </menu>
             <div class="headerRight d-flex align-items-center">
                 <a href="/admin" class="adminEnterBtn">ВХОД</a>
@@ -41,24 +45,25 @@
                 </p>
             </div>
             <div class="description__advantages d-flex justify-content-between">
-                <img src="{% static 'images/earth.png' %}" alt="earth" class="desctiption__earthImg">
-                <div class="description__advRightBox d-flex flex-wrap">
+                <img src="{% static 'images/earth.png' %}" alt="earth" class="description__earthImg">
+                <div class="description__advRightBox">
                     <div class="description__advContainer d-flex flex-column align-items-center">
                         <img src="{% static 'images/ship.svg' %}" alt="ship" class="description__advImg">
-                        <p class="description__advText">Спейс шаттлы — пилотируемые корабли</p>
+                        <p class="description__advText">Спейс шаттлы — <br />пилотируемые <br />корабли</p>
                     </div>
                     <div class="description__advContainer d-flex flex-column align-items-center">
                         <img src="{% static 'images/telescope.svg' %}" alt="telescope" class="description__advImg">
-                        <p class="description__advText">Лучшее телескопическое оборудование</p>
+                        <p class="description__advText">Лучшее <br />телескопическое <br />оборудование</p>
                     </div>
                     <div class="description__advContainer d-flex flex-column align-items-center">
                         <img src="{% static 'images/moon.svg' %}" alt="moon" class="description__advImg">
-                        <p class="description__advText">Исследовательские станции на Луне — шаг к новым открытиям!
+                        <p class="description__advText">Исследовательские <br />станции на Луне — шаг к&nbsp;новым
+                            открытиям!
                         </p>
                     </div>
                     <div class="description__advContainer d-flex flex-column align-items-center">
                         <img src="{% static 'images/medal.svg' %}" alt="medal" class="description__advImg">
-                        <p class="description__advText">Золотая медаль по научным исследованиям</p>
+                        <p class="description__advText">Золотая медаль <br />по научным <br />исследованиям</p>
                     </div>
                 </div>
             </div>

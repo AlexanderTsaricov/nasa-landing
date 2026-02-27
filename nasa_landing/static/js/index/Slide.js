@@ -1,13 +1,14 @@
 export default class Slide {
     
 
-    constructor (srcSmall, srcBig, classNameSmall, classNameBig, classSelected, alt) {
+    constructor (srcSmall, srcBig, classNameSmall, classNameBig, classSelected, alt, order) {
         this.srcSmall = srcSmall;
         this.srcBig = srcBig;
         this.classNameSmall = classNameSmall;
         this.classNameBig = classNameBig;
         this.classSelected = classSelected;
         this.alt = alt;
+        this.order = order;
         this.selected = false;
     }
 
@@ -20,6 +21,7 @@ export default class Slide {
         tag.classList.add(this.classNameSmall);
         tag.src = this.srcSmall;
         tag.alt = this.alt;
+        tag.id = this.order;
         if (this.selected) {
             tag.classList.add(this.classSelected);
         }

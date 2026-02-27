@@ -1,5 +1,9 @@
 import Slide from "./Slide.js";
 
+let maxImages = {
+    value: 5
+};
+
 async function loadSlides() {
     const response = await fetch("/slider", {
         method: "GET",
@@ -15,15 +19,25 @@ async function loadSlides() {
     }
     return response.json();
 }
+let firstSmall = 0;
+function selectImage(imageNum, box, slidesObjects, maxImages) {
 
-function selectImage(imageNum, box, slidesObjects) {
     const sliderBtnLeft = document.createElement("img");
     sliderBtnLeft.src = "/static/images/move-left.svg";
     sliderBtnLeft.classList.add("slaiderBlock__btnLeft");
     sliderBtnLeft.addEventListener("click", function () {
         slidesObjects[imageNum.value].selected = false;
+
+        if (imageNum.value <= firstSmall) {
+            firstSmall = Math.max(0, firstSmall - 1);
+        }
+
+        if (imageNum.value == 0) {
+            firstSmall = slidesObjects.length - maxImages.value;
+        }
+
         collbackSelectBtn(imageNum, true, slidesObjects.length);
-        selectImage(imageNum, box, slidesObjects);
+        selectImage(imageNum, box, slidesObjects, maxImages);
     });
 
     const sliderBtnRight = document.createElement("img");
@@ -31,8 +45,18 @@ function selectImage(imageNum, box, slidesObjects) {
     sliderBtnRight.classList.add("slaiderBlock__btnRight");
     sliderBtnRight.addEventListener("click", function () {
         slidesObjects[imageNum.value].selected = false;
+
+        const visible = Math.min(maxImages.value, slidesObjects.length);
+        if (imageNum.value >= firstSmall + visible - 1) {
+            firstSmall = Math.min(slidesObjects.length - visible, firstSmall + 1);
+        }
+
+        if (imageNum.value == slidesObjects.length - 1) {
+            firstSmall = 0;
+        }
+
         collbackSelectBtn(imageNum, false, slidesObjects.length);
-        selectImage(imageNum, box, slidesObjects);
+        selectImage(imageNum, box, slidesObjects, maxImages);
     });
 
     const minBox = document.createElement("div");
@@ -58,12 +82,22 @@ function selectImage(imageNum, box, slidesObjects) {
         box.appendChild(minBox);
         minBox.appendChild(sliderBtnLeft);
 
-        for (let index = 0; index < slidesObjects.length; index++) {
+        for (let index = firstSmall; index < firstSmall + maxImages.value && index < slidesObjects.length; index++) {
             minBox.appendChild(slidesObjects[index].getSmall());
         }
 
         minBox.appendChild(sliderBtnRight);
     }
+
+    const allBtns = document.querySelectorAll(".slaiderBlock__image");
+
+    allBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+            slidesObjects[imageNum.value].selected = false;
+            imageNum.value = parseInt(btn.id) - 1;
+            selectImage(imageNum, box, slidesObjects, maxImages);
+        });
+    });
 }
 
 function collbackSelectBtn(selectImageObj, back, countImages) {
@@ -87,6 +121,26 @@ const selectImageNum = {
     value: 0
 };
 
+
+
+function updateImages() {
+    const width = window.innerWidth;
+    if (width < 765) {
+        maxImages.value = 1000;
+    }
+    else if (width < 988) {
+        maxImages.value = 3;
+    }
+    else if (width < 1150) {
+        maxImages.value = 4;
+    } else {
+        maxImages.value = 5;
+    }
+}
+
+updateImages();
+window.addEventListener('resize', updateImages);
+
 document.addEventListener("DOMContentLoaded", function () {
     const sliderBox = document.querySelector(".slaiderBlock").querySelector(".wrapper");
     const slidesObjects = [];
@@ -102,10 +156,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         slides.forEach(slide => {
-            slidesObjects.push(new Slide(slide.thumbnail_url, slide.image_url, "slaiderBlock__image", "slaiderBlock__selectedImage", "slaiderBlock__selectedImage_small", "slide"));
+            slidesObjects.push(new Slide(slide.thumbnail_url, slide.image_url, "slaiderBlock__image", "slaiderBlock__selectedImage", "slaiderBlock__selectedImage_small", "slide", slide.order));
         });
 
-        selectImage(selectImageNum, sliderBox, slidesObjects);
+        selectImage(selectImageNum, sliderBox, slidesObjects, maxImages);
     });
 
     sliderBox.addEventListener("click", function (event) {
@@ -127,5 +181,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    const closeSmallMenuBtn = document.querySelector(".menuBtn_small");
+    const openSmallMenuBtn = document.querySelector(".smallMenu__img");
+    const menu = document.querySelector(".menu");
 
+    closeSmallMenuBtn.addEventListener("click", () => {
+        menu.classList.remove("menu_active");
+    });
+
+    openSmallMenuBtn.addEventListener("click", () => {
+        menu.classList.add("menu_active");
+    });
 });
