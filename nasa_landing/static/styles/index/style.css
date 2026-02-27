@@ -116,4 +116,27 @@
 .slaiderBlock__selectedImage {
   max-width: 945px;
   border-radius: 4px;
+  cursor: pointer;
+}
+.slaiderBlock__selectedImage_small {
+  border: 2px solid #FFFFFF;
+}
+.slaiderBlock__minBox {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+}
+.slaiderBlock__image {
+  max-width: 165px;
+  border-radius: 4px;
+}
+.slaiderBlock__btnLeft, .slaiderBlock__btnRight {
+  max-width: 48px;
+  cursor: pointer;
+}
+.slaiderBlock__btnLeft {
+  margin-right: 10px;
+}
+.slaiderBlock__btnRight {
+  margin-left: 10px;
 }/*# sourceMappingURL=style.css.map */

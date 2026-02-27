@@ -133,5 +133,35 @@ $font-regular: 400;
     &__selectedImage {
         max-width: 945px;
         border-radius: 4px;
+        cursor: pointer;
+
+        &_small {
+            border: 2px solid #FFFFFF
+        }
+    }
+
+    &__minBox {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    &__image {
+        max-width: 165px;
+        border-radius: 4px;
+    }
+
+    &__btnLeft,
+    &__btnRight {
+        max-width: 48px;
+        cursor: pointer;
+    }
+
+    &__btnLeft {
+        margin-right: 10px;
+    }
+
+    &__btnRight {
+        margin-left: 10px;
     }
 }

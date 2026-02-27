@@ -16,17 +16,76 @@ async function loadSlides() {
     return response.json();
 }
 
+function selectImage(imageNum, box, slidesObjects) {
+    const sliderBtnLeft = document.createElement("img");
+    sliderBtnLeft.src = "/static/images/move-left.svg";
+    sliderBtnLeft.classList.add("slaiderBlock__btnLeft");
+    sliderBtnLeft.addEventListener("click", function () {
+        slidesObjects[imageNum.value].selected = false;
+        collbackSelectBtn(imageNum, true, slidesObjects.length);
+        selectImage(imageNum, box, slidesObjects);
+    });
+
+    const sliderBtnRight = document.createElement("img");
+    sliderBtnRight.src = "/static/images/move-right.svg";
+    sliderBtnRight.classList.add("slaiderBlock__btnRight");
+    sliderBtnRight.addEventListener("click", function () {
+        slidesObjects[imageNum.value].selected = false;
+        collbackSelectBtn(imageNum, false, slidesObjects.length);
+        selectImage(imageNum, box, slidesObjects);
+    });
+
+    const minBox = document.createElement("div");
+    minBox.classList.add("slaiderBlock__minBox");
+
+    if (box && box.children.length >= 3) {
+        const second = box.children[1];
+        const third = box.children[2];
+
+        second.remove();
+        third.remove();
+
+        second.remove = null;
+        third.remove = null;
+    }
+
+    if (slidesObjects.length > 0) {
+        slidesObjects[imageNum.value].selected = true;
+        box.appendChild(slidesObjects[imageNum.value].getBig());
+    }
+
+    if (slidesObjects.length > 1) {
+        box.appendChild(minBox);
+        minBox.appendChild(sliderBtnLeft);
+
+        for (let index = 0; index < slidesObjects.length; index++) {
+            minBox.appendChild(slidesObjects[index].getSmall());
+        }
+
+        minBox.appendChild(sliderBtnRight);
+    }
+}
+
+function collbackSelectBtn(selectImageObj, back, countImages) {
+    if (back) {
+        if (selectImageObj.value == 0) {
+            selectImageObj.value = countImages - 1;
+        } else {
+            selectImageObj.value = selectImageObj.value - 1;
+        }
+    } else {
+        if (selectImageObj.value == countImages - 1) {
+            selectImageObj.value = 0;
+        } else {
+            selectImageObj.value = selectImageObj.value + 1;
+        }
+    }
+}
+
 let slides = [];
-const sliderBtnLeft = document.createElement("img");
-sliderBtnLeft.src = "/static/images/move-left.svg";
-sliderBtnLeft.classList.add("slaiderBlock__btnLeft");
-
-const sliderBtnRight = document.createElement("img");
-sliderBtnRight.src = "/static/images/move-right.svg";
-sliderBtnRight.classList.add("slaiderBlock__btnRight");
-
-const minBox = document.createElement("div");
-minBox.classList.add("slaiderBlock__minBox")
+const selectImageNum = {
+    value: 0
+};
 
 document.addEventListener("DOMContentLoaded", function () {
     const sliderBox = document.querySelector(".slaiderBlock").querySelector(".wrapper");
@@ -34,25 +93,10 @@ document.addEventListener("DOMContentLoaded", function () {
     loadSlides().then((slides) => {
         slides = slides.slides;
         slides.sort((a, b) => a.order - b.order);
-        console.log(slides);
         slides.forEach(slide => {
-            slidesObjects.push(new Slide(slide.thumbnail_url, slide.image_url, "slaiderBlock__image", "slaiderBlock__selectedImage", "slide"));
+            slidesObjects.push(new Slide(slide.thumbnail_url, slide.image_url, "slaiderBlock__image", "slaiderBlock__selectedImage", "slaiderBlock__selectedImage_small", "slide"));
         });
 
-        if (slidesObjects.length > 0) {
-            sliderBox.appendChild(slidesObjects[0].getBig());
-        }
-
-        if (slidesObjects.length > 1) {
-            sliderBox.appendChild(minBox);
-            minBox.appendChild(sliderBtnLeft);
-
-            for (let index = 1; index < slidesObjects.length; index++) {
-                minBox.appendChild(slidesObjects[index].getSmall());            
-            }
-
-            minBox.appendChild(sliderBtnRight);
-        }
-        
+        selectImage(selectImageNum, sliderBox, slidesObjects);
     });
 });
