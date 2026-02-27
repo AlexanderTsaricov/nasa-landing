@@ -107,4 +107,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         selectImage(selectImageNum, sliderBox, slidesObjects);
     });
+
+    sliderBox.addEventListener("click", function (event) {
+        const bigPic = document.querySelector(".slaiderBlock__selectedImage");
+        if (!bigPic) return;
+
+        if (event.target.closest(".slaiderBlock__selectedImage")) {
+            event.preventDefault();
+            if (typeof FsLightbox === 'undefined') {
+                console.error('FsLightbox не найден. Проверь подключение <script src="{% static "js/fslightbox.js" %}"> в HTML');
+                return;
+            }
+            const sources = slidesObjects.map(slide => slide.srcBig);
+            const lightbox = new FsLightbox();
+            lightbox.props.sources = sources;
+            lightbox.props.sourceIndex = selectImageNum.value;
+            lightbox.open();
+            console.log('Пытаемся открыть галерею на индексе:', selectImageNum.value);
+        }
+    });
+
+
 });
