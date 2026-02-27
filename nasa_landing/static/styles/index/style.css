@@ -102,6 +102,7 @@
 .slaiderBlock {
   background-color: #1F242C;
   padding: 90px 0;
+  min-height: 1016.2px;
 }
 .slaiderBlock__header {
   color: white;
@@ -112,6 +113,9 @@
   letter-spacing: 0.02em;
   text-align: center;
   margin-bottom: 60px;
+}
+.slaiderBlock__header_invisible {
+  display: none;
 }
 .slaiderBlock__selectedImage {
   max-width: 945px;

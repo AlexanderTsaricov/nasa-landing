@@ -93,6 +93,14 @@ document.addEventListener("DOMContentLoaded", function () {
     loadSlides().then((slides) => {
         slides = slides.slides;
         slides.sort((a, b) => a.order - b.order);
+
+        const header = document.querySelector(".slaiderBlock__header");
+        if (slides.length > 0) {
+            header.classList.remove("slaiderBlock__header_invisible");
+        } else {
+            header.classList.add("slaiderBlock__header_invisible");
+        }
+
         slides.forEach(slide => {
             slidesObjects.push(new Slide(slide.thumbnail_url, slide.image_url, "slaiderBlock__image", "slaiderBlock__selectedImage", "slaiderBlock__selectedImage_small", "slide"));
         });
