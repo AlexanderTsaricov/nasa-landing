@@ -22,18 +22,18 @@
         <div class="flexContainer wrapper d-flex justify-content-between">
             <img src="{% static 'images/logo.svg' %}" alt="logo" class="logo">
             <menu class="menu d-flex justify-content-between align-items-center">
-                <a href="#description" class="menuBtn">ПРЕИМУЩЕСТВА</a>
+                <a href="#hederDesc" class="menuBtn">ПРЕИМУЩЕСТВА</a>
                 <a href="" class="menuBtn">ФОТОГРАФИИ</a>
             </menu>
             <div class="headerRight d-flex align-items-center">
-                <a href="" class="adminEnterBtn">ВХОД</a>
+                <a href="#headerSlider" class="adminEnterBtn">ВХОД</a>
             </div>
         </div>
     </header>
     <main>
         <section class="description">
             <div class="description__textContent wrapper d-flex align-items-center flex-column">
-                <h1 class="description__header" id="description">Космическое агентство</h1>
+                <h1 class="description__header" id="hederDesc">Космическое агентство</h1>
                 <p class="description__text">
                     Национальное управление по аэронавтике и исследованию космического
                     пространства — ведомство, относящееся к федеральному правительству США и подчиняющееся
@@ -63,6 +63,11 @@
                 </div>
             </div>
         </section>
+        <section class="slaiderBlock">
+            <div class="wrapper d-flex flex-column align-items-center">
+                <h2 class="slaiderBlock__header" id="headerSlider">Фотографии</h2>
+            </div>
+        </section>
     </main>
 
 
@@ -78,6 +83,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
     -->
+    <script src="{% static 'js/index/script.js' %}" type="module"></script>
 </body>
 
 </html>
