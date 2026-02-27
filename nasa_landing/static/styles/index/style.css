@@ -72,6 +72,7 @@
   padding: 73px 0 73px 150px;
 }
 .description__advRightBox {
+  max-width: 750px;
   padding: 48.5px 60px;
 }
 .description__advRightBox > :nth-child(1),

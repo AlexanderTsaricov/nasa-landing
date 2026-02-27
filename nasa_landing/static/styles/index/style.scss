@@ -82,6 +82,8 @@ $font-regular: 400;
     }
 
     &__advRightBox {
+        max-width: 750px;
+
         padding: 48.5px 60px;
         > :nth-child(1),
         > :nth-child(3) {
